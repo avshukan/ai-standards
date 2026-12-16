@@ -8,6 +8,22 @@
 
 Стандарты не заменяют инструкции конкретного проекта, его исходный код или источники истины.
 
+## Skills
+
+- [verify](skills/verify/SKILL.md) — проверка перед «готово» и перед коммитом: сначала доказательство, потом утверждение. Основа — `verification-before-completion` из [obra/superpowers](https://github.com/obra/superpowers) (MIT).
+
+Скилл подключается ссылкой, одна копия на Claude Code и Codex (путь к клону подставь свой):
+
+```sh
+mkdir -p ~/.claude/skills ~/.agents/skills
+ln -s ~/fun/ai-standards/skills/verify ~/.claude/skills/verify
+ln -s ~/fun/ai-standards/skills/verify ~/.agents/skills/verify
+```
+
+Если `~/.claude/skills/verify` уже есть обычной папкой, сначала перенеси её (например, в `/tmp`), иначе ссылка окажется внутри папки.
+
+Codex с версии 0.176.0 по умолчанию не показывает модели описания скиллов. Чтобы `verify` срабатывал по описанию, в `~/.codex/config.toml` в разделе `[features]` поставить `omit_skill_descriptions = false`.
+
 ## Adoption
 
 1. Выбрать стандарт и проверить его совместимость с действующими правилами проекта.
