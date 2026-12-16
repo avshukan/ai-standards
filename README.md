@@ -20,6 +20,8 @@ ln -s ~/fun/ai-standards/skills/verify ~/.claude/skills/verify
 ln -s ~/fun/ai-standards/skills/verify ~/.agents/skills/verify
 ```
 
+Если `~/.claude/skills/verify` уже есть обычной папкой, сначала перенеси её (например, в `/tmp`), иначе ссылка окажется внутри папки.
+
 Codex с версии 0.176.0 по умолчанию не показывает модели описания скиллов. Чтобы `verify` срабатывал по описанию, в `~/.codex/config.toml` в разделе `[features]` поставить `omit_skill_descriptions = false`.
 
 ## Adoption
